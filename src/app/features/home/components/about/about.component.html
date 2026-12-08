@@ -1,0 +1,8 @@
+<section class="about" id="about">
+  <div class="about-container" appAnimateOnScroll>
+    <h2 class="about-title">{{ about().title }}</h2>
+    @for (paragraph of about().paragraphs; track $index) {
+      <p class="about-description">{{ paragraph }}</p>
+    }
+  </div>
+</section>

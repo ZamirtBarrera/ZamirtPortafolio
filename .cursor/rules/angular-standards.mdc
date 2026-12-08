@@ -1,0 +1,53 @@
+---
+description: Estándares de Angular 21 para el portafolio (standalone, control flow, signals, OnPush, TS estricto)
+globs: src/**/*.ts,src/**/*.html
+alwaysApply: false
+---
+
+# Angular Standards
+
+Este proyecto usa **Angular 21** con **Standalone Components** (sin `NgModule`) y **Signals**.
+
+## Reglas estrictas
+
+- **PROHIBIDO** usar `*ngIf`, `*ngFor` o `*ngSwitch`. Usar siempre el nuevo control flow: `@if`, `@for` (con `track`), `@switch`.
+- **PROHIBIDO** importar `CommonModule` en componentes standalone. Importar solo lo que se usa (`RouterLink`, `NgOptimizedImage`, etc.).
+- Usar `inject()` para la inyección de dependencias. **No** inyectar por constructor.
+- Usar `ChangeDetectionStrategy.OnPush` en **todos** los componentes.
+- TypeScript estricto: **cero `any`**. Tipar modelos con `interface` en `src/app/core/models/`.
+- Preferir `signal()`, `computed()` y `effect()` para el estado; evitar suscripciones manuales cuando sea posible.
+- Estado global solo mediante servicios `providedIn: 'root'` basados en signals (ej. `LanguageService`).
+- No dejar `console.log` en el código.
+
+## Convenciones
+
+- Estructura: `core/` (modelos, servicios), `features/<feature>/{pages,components}`, `shared/components`.
+- Nombres de archivos de componentes: `nombre.component.ts|html|scss`.
+- Plantillas y estilos en archivos separados (`templateUrl`, `styleUrl`), salvo componentes diminutos.
+- Prefijo de selectores: `app-`.
+
+## Ejemplo mínimo
+
+```ts
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { LanguageService } from '../../../core/services/language.service';
+
+@Component({
+  selector: 'app-example',
+  templateUrl: './example.component.html',
+  styleUrl: './example.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class ExampleComponent {
+  private readonly languageService = inject(LanguageService);
+  readonly translations = this.languageService.translationsSignal;
+}
+```
+
+```html
+@if (translations().about; as about) {
+  @for (paragraph of about.paragraphs; track $index) {
+    <p>{{ paragraph }}</p>
+  }
+}
+```

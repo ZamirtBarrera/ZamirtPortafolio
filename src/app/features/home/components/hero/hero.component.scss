@@ -1,0 +1,226 @@
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7rem 2rem 4rem;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-primary);
+  // Halo de color en la parte superior
+  background-image: radial-gradient(
+    ellipse 70% 55% at 50% 0%,
+    rgba(var(--color-primary-rgb), 0.16),
+    transparent 70%
+  );
+  transition: background-color 300ms ease;
+
+  // Patrón de puntos muy tenue que se desvanece hacia los bordes
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+    background-size: 24px 24px;
+    mask-image: radial-gradient(ellipse 70% 70% at 50% 45%, #000 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 45%, #000 30%, transparent 75%);
+    pointer-events: none;
+  }
+}
+
+.hero-content {
+  text-align: center;
+  max-width: 900px;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+  padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.5rem, 5vw, 4rem);
+  background: var(--glass-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 24px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-md);
+}
+
+.hero-title {
+  margin-bottom: 1.5rem;
+}
+
+.gradient-text {
+  display: inline-block;
+  color: var(--text-primary); // respaldo si background-clip no está disponible
+  background: linear-gradient(
+    120deg,
+    var(--text-primary) 15%,
+    var(--gradient-from) 60%,
+    var(--gradient-to) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.hero-role {
+  min-height: 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 3rem;
+}
+
+.role-text {
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
+  color: var(--color-primary);
+  font-weight: 500;
+  font-family: var(--font-sans);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+// Botón principal: relleno con degradado y brillo al pasar el ratón
+.download-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 2rem;
+  overflow: hidden;
+  isolation: isolate;
+  // El degradado se extiende más allá del 100% para que el texto quede en la zona con mejor contraste
+  background: linear-gradient(120deg, var(--gradient-from) 0%, var(--gradient-to) 140%);
+  color: var(--on-gradient);
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 300ms ease,
+    box-shadow 300ms ease;
+  font-family: var(--font-sans);
+  letter-spacing: 0.025em;
+
+  // Brillo que cruza el botón de izquierda a derecha
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+      100deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.45) 50%,
+      transparent 100%
+    );
+    transform: translateX(-120%) skewX(-20deg);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+
+    &::after {
+      transform: translateX(260%) skewX(-20deg);
+      transition: transform 700ms ease;
+    }
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  .btn-icon {
+    transition: transform 300ms ease;
+  }
+
+  &:hover .btn-icon {
+    transform: translateY(2px);
+  }
+}
+
+// Botón secundario: contorno de color y fondo transparente
+.contact-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: calc(1rem - 2px) calc(2rem - 2px);
+  background: transparent;
+  border: 2px solid var(--color-primary);
+  color: var(--color-primary);
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    background-color 300ms ease,
+    transform 300ms ease,
+    box-shadow 300ms ease;
+  font-family: var(--font-sans);
+  letter-spacing: 0.025em;
+
+  &:hover {
+    background: rgba(var(--color-primary-rgb), 0.1);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 6rem 1rem 3rem;
+  }
+
+  .hero-content {
+    border-radius: 20px;
+  }
+
+  .download-btn {
+    padding: 0.875rem 1.5rem;
+  }
+
+  .contact-btn {
+    padding: calc(0.875rem - 2px) calc(1.5rem - 2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .download-btn,
+  .contact-btn,
+  .download-btn .btn-icon {
+    transition: none;
+  }
+
+  .download-btn:hover,
+  .contact-btn:hover {
+    transform: none;
+  }
+
+  // Sin brillo animado
+  .download-btn::after {
+    display: none;
+  }
+}

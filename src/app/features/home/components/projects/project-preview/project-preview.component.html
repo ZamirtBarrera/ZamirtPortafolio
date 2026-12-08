@@ -1,0 +1,70 @@
+<div class="window" role="img" [attr.aria-label]="label() || null" [attr.aria-hidden]="label() ? null : 'true'">
+  <div class="titlebar">
+    <span class="dot dot--red"></span>
+    <span class="dot dot--yellow"></span>
+    <span class="dot dot--green"></span>
+    <span class="titlebar-pill"></span>
+  </div>
+
+  @switch (variant()) {
+    @case ('chat') {
+      <div class="content chat">
+        <div class="messages">
+          <div class="message message--assistant">
+            <span class="avatar"></span>
+            <div class="bubble">
+              <span class="line line--long"></span>
+              <span class="line line--medium"></span>
+            </div>
+          </div>
+
+          <div class="message message--user">
+            <div class="bubble">
+              <span class="line line--short"></span>
+            </div>
+          </div>
+
+          <div class="message message--assistant">
+            <span class="avatar"></span>
+            <div class="bubble bubble--typing">
+              <span class="typing-dot"></span>
+              <span class="typing-dot"></span>
+              <span class="typing-dot"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="composer">
+          <span class="composer-input"></span>
+          <span class="composer-send">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M12 19V5M5 12l7-7 7 7"></path>
+            </svg>
+          </span>
+        </div>
+      </div>
+    }
+
+    @case ('dashboard') {
+      <div class="content dashboard">
+        <div class="stats">
+          @for (stat of stats; track stat) {
+            <div class="stat-card">
+              <span class="line line--short"></span>
+              <span class="stat-value"></span>
+            </div>
+          }
+        </div>
+
+        <div class="chart-card">
+          <span class="line line--medium"></span>
+          <div class="bars">
+            @for (height of bars; track $index) {
+              <span class="bar" [class.bar--highlight]="$last" [style.height.%]="height"></span>
+            }
+          </div>
+        </div>
+      </div>
+    }
+  }
+</div>

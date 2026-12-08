@@ -1,0 +1,71 @@
+<section class="experience" id="experience">
+  <div class="experience-container" appAnimateOnScroll>
+    <h2 class="experience-title">{{ translations().experience.title }}</h2>
+    <ol class="timeline">
+      @for (entry of entries(); track entry.experience.company; let i = $index) {
+        <li class="timeline-item">
+          <span class="timeline-dot" [class.timeline-dot--current]="entry.isCurrent" aria-hidden="true"></span>
+          <article class="bento-card" [class.expanded]="expandedIndex() === i">
+            <h3 class="card-heading">
+              <button
+                class="card-toggle"
+                type="button"
+                [id]="'experience-toggle-' + i"
+                [attr.aria-expanded]="expandedIndex() === i"
+                [attr.aria-controls]="'experience-panel-' + i"
+                (click)="toggleExpand(i)"
+              >
+                <span class="company">
+                  <span class="monogram" aria-hidden="true">{{ entry.initials }}</span>
+                  <span class="company-name">{{ entry.experience.company }}</span>
+                </span>
+                <span class="position">{{ entry.experience.position }}</span>
+                <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+            </h3>
+
+            <div class="card-panel" [id]="'experience-panel-' + i">
+              <div class="card-panel-inner">
+                <div class="card-content">
+                  <div class="card-dates">
+                    <span class="date">{{ entry.experience.dates }}</span>
+                  </div>
+                  @if (entry.experience.description) {
+                    <p class="card-description description-text">
+                      @for (part of formatDescription(entry.experience.description); track $index) {
+                        @if (part.emphasis) {
+                          <strong>{{ part.text }}</strong>
+                        } @else {
+                          {{ part.text }}
+                        }
+                      }
+                    </p>
+                  }
+                  @if (entry.experience.metrics && entry.experience.metrics.length > 0) {
+                    <ul class="metrics">
+                      @for (metric of entry.experience.metrics; track metric.label) {
+                        <li class="metric">
+                          <span class="metric-value">{{ metric.value }}</span>
+                          <span class="metric-label">{{ metric.label }}</span>
+                        </li>
+                      }
+                    </ul>
+                  }
+                  @if (entry.experience.techStack && entry.experience.techStack.length > 0) {
+                    <div class="tech-stack">
+                      @for (tech of entry.experience.techStack; track tech) {
+                        <app-tech-badge [tech]="tech"></app-tech-badge>
+                      }
+                    </div>
+                  }
+                </div>
+              </div>
+            </div>
+          </article>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,319 @@
+:host {
+  // Colores propios del mockup (semáforo de macOS y relleno "esqueleto")
+  --preview-red: #ff5f57;
+  --preview-yellow: #febc2e;
+  --preview-green: #28c840;
+  --skeleton: color-mix(in srgb, var(--text-secondary) 24%, transparent);
+  --skeleton-strong: color-mix(in srgb, var(--text-secondary) 38%, transparent);
+
+  display: block;
+  aspect-ratio: 3 / 2;
+  padding: 1.25rem;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 80% 70% at 15% 0%, rgba(var(--color-primary-rgb), 0.22), transparent 70%),
+    linear-gradient(
+      135deg,
+      rgba(var(--color-primary-rgb), 0.1),
+      color-mix(in srgb, var(--gradient-to) 14%, transparent)
+    ),
+    var(--bg-primary);
+}
+
+// ---------------------------------------------------------------------------
+// Ventana
+// ---------------------------------------------------------------------------
+.window {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-secondary);
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg);
+  transition: transform 500ms ease;
+}
+
+:host-context(.project-card:hover) .window {
+  transform: translateY(-3px);
+}
+
+.titlebar {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+
+  &--red {
+    background: var(--preview-red);
+  }
+
+  &--yellow {
+    background: var(--preview-yellow);
+  }
+
+  &--green {
+    background: var(--preview-green);
+  }
+}
+
+.titlebar-pill {
+  flex: 1;
+  max-width: 50%;
+  height: 8px;
+  margin: 0 auto;
+  border-radius: 999px;
+  background: var(--skeleton);
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-height: 0;
+  padding: 0.75rem;
+}
+
+// Línea de texto "esqueleto"
+.line {
+  display: block;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--skeleton-strong);
+
+  &--long {
+    width: 100%;
+  }
+
+  &--medium {
+    width: 65%;
+  }
+
+  &--short {
+    width: 40%;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Variante: chat (Jovi)
+// ---------------------------------------------------------------------------
+.messages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.message {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+
+  &--assistant .bubble {
+    width: 62%;
+    background: var(--skeleton);
+    border-bottom-left-radius: 4px;
+  }
+
+  &--user {
+    justify-content: flex-end;
+
+    .bubble {
+      width: 42%;
+      background: linear-gradient(135deg, var(--gradient-from), var(--gradient-to));
+      border-bottom-right-radius: 4px;
+
+      .line {
+        background: color-mix(in srgb, var(--on-gradient) 70%, transparent);
+      }
+    }
+  }
+}
+
+.avatar {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gradient-from), var(--gradient-to));
+}
+
+.bubble {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0.5rem 0.7rem;
+  border-radius: 14px;
+
+  &--typing {
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+    width: auto !important;
+    padding: 0.5rem 0.7rem;
+  }
+}
+
+.typing-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--skeleton-strong);
+  animation: typing 1.2s ease-in-out infinite;
+
+  &:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+
+  &:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+}
+
+@keyframes typing {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+.composer {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.35rem 0.35rem 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+}
+
+.composer-input {
+  flex: 0 1 55%;
+  margin-right: auto;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--skeleton);
+}
+
+.composer-send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gradient-from), var(--gradient-to));
+  color: var(--on-gradient);
+
+  svg {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Variante: dashboard (AdventureWorks)
+// ---------------------------------------------------------------------------
+.stats {
+  display: grid;
+  flex: 0 0 auto;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.6rem;
+  background: rgba(var(--color-primary-rgb), 0.06);
+  border-radius: 8px;
+}
+
+.stat-value {
+  display: block;
+  width: 70%;
+  height: 12px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--gradient-from), var(--gradient-to));
+}
+
+.chart-card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-height: 0;
+  padding: 0.6rem;
+  background: rgba(var(--color-primary-rgb), 0.04);
+  border-radius: 8px;
+}
+
+.bars {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  gap: 6%;
+  min-height: 0;
+  padding: 0 0.25rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.bar {
+  flex: 1;
+  background: rgba(var(--color-primary-rgb), 0.28);
+  border-radius: 4px 4px 0 0;
+  transform-origin: bottom;
+  transition:
+    transform 500ms ease,
+    background-color 300ms ease;
+
+  &--highlight {
+    background: linear-gradient(to top, var(--gradient-from), var(--gradient-to));
+  }
+}
+
+:host-context(.project-card:hover) .bar {
+  transform: scaleY(1.06);
+}
+
+@media (max-width: 768px) {
+  :host {
+    padding: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .window,
+  .bar {
+    transition: none;
+  }
+
+  :host-context(.project-card:hover) .window,
+  :host-context(.project-card:hover) .bar {
+    transform: none;
+  }
+
+  .typing-dot {
+    animation: none;
+    opacity: 0.7;
+  }
+}

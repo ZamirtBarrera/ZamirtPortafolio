@@ -1,11 +1,46 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="utf-8">
-  <title>ZamirtPortfolio</title>
+  <title>Zamirt Barrera | Desarrollador Fullstack</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portafolio de Zamirt Barrera. Especialista en Angular 21 y optimización de flujos de desarrollo con IA.">
+
+  <!-- Open Graph (LinkedIn, WhatsApp, Facebook) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Zamirt Barrera">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Zamirt Barrera | Desarrollador Fullstack &amp; IA">
+  <meta property="og:description" content="Portafolio de Zamirt Barrera. Especialista en Angular 21 y optimización de flujos de desarrollo con IA.">
+  <!-- TEMPORAL: sustituir por la imagen real (1200x630, PNG o JPG) en public/ con URL absoluta, p. ej. https://TU-DOMINIO/og-image.png.
+       Debe ser PNG/JPG: LinkedIn, WhatsApp y X no muestran imágenes SVG (placehold.co sin extensión devuelve SVG). -->
+  <meta property="og:image" content="https://placehold.co/1200x630/1c1c1e/ffffff.png?text=Zamirt+Barrera">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Zamirt Barrera, Desarrollador Fullstack">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Zamirt Barrera | Desarrollador Fullstack &amp; IA">
+  <meta name="twitter:description" content="Portafolio de Zamirt Barrera. Especialista en Angular 21 y optimización de flujos de desarrollo con IA.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630/1c1c1e/ffffff.png?text=Zamirt+Barrera">
+  <script>
+    // Aplica el tema antes del primer pintado para evitar un destello de modo claro.
+    (function () {
+      try {
+        var theme = localStorage.getItem('theme');
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
 </head>
 <body>
   <app-root></app-root>

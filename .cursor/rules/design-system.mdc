@@ -1,0 +1,41 @@
+---
+description: Sistema de diseño del portafolio (SCSS puro, Inter, variables CSS, multi-idioma ES/EN)
+globs: src/**/*.scss,src/**/*.html,src/**/*.ts
+alwaysApply: false
+---
+
+# Design System
+
+## Estilos
+
+- Usar **SCSS puro**. **No** usar Tailwind ni librerías de UI.
+- La fuente principal es **'Inter'**. Usar siempre `font-family: var(--font-sans)` (definida en `styles.scss`): incluye una fuente de respaldo con las métricas de Inter para evitar saltos de layout (CLS) al cargar la fuente web.
+- Respetar las **variables CSS globales** definidas en `src/styles.scss` (`:root` para el tema claro y `[data-theme='dark']` para el oscuro) en lugar de valores hardcodeados:
+  - Fondos: `--bg-primary`, `--bg-secondary`
+  - Color de marca: `--color-primary` y `--color-primary-rgb` (para `rgba(var(--color-primary-rgb), 0.1)`)
+  - Textos: `--text-primary`, `--text-secondary`, `--text-accent`
+  - Bordes: `--border-color`
+  - Degradados: `--gradient-from`, `--gradient-to`; texto sobre el degradado: `--on-gradient` (blanco en claro, negro en oscuro, por contraste)
+  - Superficies: `--glass-bg` (navbar y paneles de cristal), `--dot-color`
+  - Sombras: `--shadow-sm`, `--shadow-md` (tarjetas en reposo), `--shadow-lg` (hover)
+- Estética: minimalista estilo Apple. Las tarjetas se separan del fondo con sombras difusas, **no con bordes** (`border-radius: 20px`); el hover solo sube la tarjeta y aumenta la sombra, sin cambiar el color del borde.
+- Si se necesita un color o sombra nuevo, añadirlo como variable en **ambos** temas y reutilizarlo. Nunca usar `#FFFFFF`, `rgba(0,0,0,…)` ni azules fijos en componentes.
+- Tema claro/oscuro: lo gestiona `ThemeService` (`src/app/core/services/theme.service.ts`) con `<html data-theme>`; se persiste en `localStorage` y respeta `prefers-color-scheme`.
+- Encabezados (`h1`, `h2`, `h3`): tamaño y `letter-spacing` definidos globalmente con `clamp()`; no redefinirlos en cada componente.
+- Cada componente anima solo propiedades concretas (`transition: transform 300ms ease, …`), nunca `transition: all`, y respeta `prefers-reduced-motion`.
+- Diseño responsive con un breakpoint principal `@media (max-width: 768px)` y tipografía fluida con `clamp()`.
+- Estilo visual: Light Mode minimalista, tarjetas con bordes redondeados y sombras suaves.
+- Preferir transiciones específicas (`transition: color 300ms ease, transform 300ms ease`) en lugar de `transition: all`.
+
+## Accesibilidad
+
+- Usar elementos semánticos (`<nav>`, `<section>`, `<footer>`, `<button>`, `<a>`).
+- Iconos decorativos con `aria-hidden="true"`; enlaces externos con `rel="noopener noreferrer"`.
+- Mantener un estado `:focus-visible` visible en elementos interactivos.
+
+## Multi-idioma (ES/EN)
+
+- **Todos** los textos visibles deben soportar ES/EN a través de `LanguageService` (`src/app/core/services/language.service.ts`).
+- Nunca escribir textos hardcodeados en plantillas ni componentes: añadir la clave en `TranslationSchema` y sus valores `es` / `en`.
+- Consumir las traducciones con `readonly translations = inject(LanguageService).translationsSignal;` y leer `translations().seccion.clave` en la plantilla.
+- Los datos de contenido (experiencia, proyectos) viven en el servicio, traducidos por idioma.

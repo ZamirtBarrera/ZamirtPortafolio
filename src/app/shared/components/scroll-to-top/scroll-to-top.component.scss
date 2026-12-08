@@ -1,0 +1,88 @@
+.scroll-top {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 900; // por debajo del navbar (1000)
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  color: var(--color-primary);
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+
+  // Oculto: fuera del flujo de foco y sin clics
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition:
+    opacity 300ms ease,
+    transform 300ms ease,
+    visibility 0s linear 300ms,
+    background 300ms ease,
+    color 300ms ease,
+    box-shadow 300ms ease;
+
+  &.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    transition-delay: 0s;
+  }
+
+  &:hover {
+    background: linear-gradient(135deg, var(--gradient-from), var(--gradient-to));
+    border-color: transparent;
+    color: var(--on-gradient);
+    box-shadow: var(--shadow-lg);
+  }
+
+  &.visible:hover {
+    transform: translateY(-3px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+
+  svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .scroll-top {
+    right: 1rem;
+    bottom: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-top {
+    transform: none;
+    transition:
+      opacity 150ms linear,
+      visibility 0s linear 150ms;
+
+    &.visible {
+      transition-delay: 0s;
+    }
+
+    &.visible:hover {
+      transform: none;
+    }
+  }
+}

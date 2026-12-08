@@ -1,0 +1,68 @@
+<section class="projects" id="projects">
+  <div class="projects-container" appAnimateOnScroll>
+    <h2 class="projects-title">{{ projects().title }}</h2>
+
+    <div class="projects-grid">
+      @for (project of projects().items; track project.title) {
+        <article class="project-card">
+          @if (project.imageUrl) {
+            <!-- Captura real: tiene prioridad sobre el mockup -->
+            <div class="project-media">
+              <img
+                class="project-image"
+                [src]="project.imageUrl"
+                [alt]="project.imageAlt ?? project.title"
+                width="600"
+                height="400"
+                loading="lazy"
+              />
+            </div>
+          } @else if (project.previewVariant) {
+            <app-project-preview
+              [variant]="project.previewVariant"
+              [label]="project.imageAlt ?? project.title"
+            />
+          }
+
+          <div class="project-body">
+            <h3 class="project-title">{{ project.title }}</h3>
+            <p class="project-description">{{ project.description }}</p>
+
+            @if (project.techStack.length > 0) {
+              <div class="project-stack">
+                @for (tech of project.techStack; track tech) {
+                  <app-tech-badge [tech]="tech"></app-tech-badge>
+                }
+              </div>
+            }
+
+            @if (project.repoUrl || project.demoUrl) {
+              <div class="project-links">
+                @if (project.repoUrl) {
+                  <a
+                    class="project-link"
+                    [href]="project.repoUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {{ projects().repoLabel }}
+                  </a>
+                }
+                @if (project.demoUrl) {
+                  <a
+                    class="project-link"
+                    [href]="project.demoUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {{ projects().demoLabel }}
+                  </a>
+                }
+              </div>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

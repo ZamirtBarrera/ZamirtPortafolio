@@ -1,0 +1,68 @@
+<nav class="navigation" [attr.aria-label]="translations().nav.mainNav">
+  <div class="nav-container">
+    <div class="nav-brand">
+      <a [routerLink]="['/']" (click)="closeMenu()">ZB</a>
+    </div>
+
+    <ul class="nav-list" id="primary-nav" #navList [class.open]="isMenuOpen()">
+      @for (item of navItems(); track item.labelKey) {
+        <li class="nav-item">
+          <a
+            [routerLink]="['/']"
+            [fragment]="item.fragment"
+            [class.active]="activeSection() === item.labelKey"
+            (click)="closeMenu()"
+            class="nav-link"
+          >
+            {{ getNavLabel(item) }}
+          </a>
+        </li>
+      }
+    </ul>
+
+    <div class="nav-actions">
+      <button
+        class="theme-toggle"
+        type="button"
+        (click)="toggleTheme()"
+        [attr.aria-label]="isDark() ? translations().nav.themeToLight : translations().nav.themeToDark"
+        [attr.aria-pressed]="isDark()"
+      >
+        @if (isDark()) {
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+        } @else {
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        }
+      </button>
+
+      <button
+        class="language-toggle"
+        type="button"
+        (click)="toggleLanguage()"
+        [attr.title]="translations().nav.switchLanguage"
+      >
+        <!-- El nombre accesible empieza por el texto visible ("EN"), como pide WCAG 2.5.3 -->
+        {{ currentLangLabel() }}<span class="sr-only">: {{ translations().nav.switchLanguage }}</span>
+      </button>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        #menuToggle
+        (click)="toggleMenu()"
+        [attr.aria-expanded]="isMenuOpen()"
+        aria-controls="primary-nav"
+        [attr.aria-label]="menuLabel()"
+      >
+        <span class="menu-bar" aria-hidden="true"></span>
+        <span class="menu-bar" aria-hidden="true"></span>
+        <span class="menu-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</nav>

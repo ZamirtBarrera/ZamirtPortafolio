@@ -1,0 +1,137 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+// Cierre de la página: fondo distinto al resto (de --bg-primary a --bg-secondary)
+// con un halo de color arriba y un borde superior sutil.
+.footer {
+  position: relative;
+  padding: 4.5rem 2rem 2rem;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 0%, rgba(var(--color-primary-rgb), 0.1), transparent 70%),
+    linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 55%);
+  border-top: 1px solid var(--border-color);
+  font-family: var(--font-sans);
+  transition: border-color 300ms ease;
+}
+
+.footer-container {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.footer-title {
+  margin-bottom: 0.75rem;
+  font-size: clamp(2.25rem, 5vw, 3rem);
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.footer-subtitle {
+  margin: 0 auto 2rem;
+  max-width: 32ch;
+  font-size: clamp(1.125rem, 2.5vw, 1.375rem);
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0;
+  margin: 0 0 2.5rem;
+  list-style: none;
+}
+
+// Píldoras con icono
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center; // icono + texto centrados dentro de la píldora
+  gap: 0.6rem;
+  min-width: 10.5rem; // las tres píldoras tienen el mismo ancho
+  padding: 0.85rem 1.5rem;
+  background: rgba(var(--color-primary-rgb), 0.06);
+  border-radius: 999px;
+  color: var(--text-primary);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1rem;
+  transition:
+    color 300ms ease,
+    background-color 300ms ease,
+    transform 300ms ease,
+    box-shadow 300ms ease;
+
+  &:hover {
+    color: var(--color-primary);
+    background: rgba(var(--color-primary-rgb), 0.14);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+}
+
+.footer-icon {
+  flex: 0 0 auto;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.footer-copyright {
+  margin: 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-color);
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.01em;
+}
+
+@media (max-width: 768px) {
+  .footer {
+    padding: 3.5rem 1.5rem 1.75rem;
+  }
+
+  .footer-subtitle {
+    margin-bottom: 1.75rem;
+  }
+
+  // Se apilan a todo el ancho, con el icono y el texto centrados
+  .footer-links {
+    flex-direction: column;
+    align-items: stretch;
+    margin-bottom: 2rem;
+  }
+
+  .footer-links li {
+    display: flex;
+  }
+
+  .footer-link {
+    flex: 1;
+    justify-content: center;
+    padding: 1rem 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-link {
+    transition: color 300ms ease, background-color 300ms ease;
+
+    &:hover {
+      transform: none;
+    }
+  }
+}

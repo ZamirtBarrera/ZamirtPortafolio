@@ -1,0 +1,33 @@
+// Badge sutil basado en --color-primary: se adapta solo a modo claro y oscuro.
+.tech-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.75rem;
+  background: rgba(var(--color-primary-rgb), 0.08);
+  color: var(--color-primary);
+  border: none;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+  white-space: nowrap;
+  font-family: var(--font-sans);
+  transition:
+    background-color 300ms ease,
+    transform 300ms ease;
+
+  &:hover {
+    background: rgba(var(--color-primary-rgb), 0.14);
+    transform: scale(1.05);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-badge {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
+  }
+}

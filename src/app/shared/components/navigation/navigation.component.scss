@@ -1,0 +1,269 @@
+.navigation {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  transition:
+    background-color 300ms ease,
+    border-color 300ms ease;
+}
+
+// Barra de progreso de lectura en el borde superior (solo CSS, sin JS).
+// Se rellena con el scroll de la página gracias a `animation-timeline: scroll()`.
+// En navegadores sin soporte simplemente no se muestra.
+.navigation::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gradient-from), var(--gradient-to));
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+
+  @supports (animation-timeline: scroll()) {
+    animation-name: reading-progress;
+    animation-duration: 1ms; // requerido por algunos navegadores; el tiempo lo marca el scroll
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+@keyframes reading-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+// Tres grupos: logo a la izquierda, enlaces centrados y acciones a la derecha
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 2rem;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+.nav-brand {
+  justify-self: start;
+
+  a {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-decoration: none;
+    transition:
+      color 500ms ease,
+      transform 500ms ease;
+    font-family: var(--font-sans);
+
+    &:hover {
+      color: var(--color-primary);
+      transform: scale(1.05);
+    }
+  }
+}
+
+.nav-actions {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.language-toggle,
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1rem;
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    background-color 300ms ease,
+    border-color 300ms ease,
+    color 300ms ease,
+    transform 300ms ease,
+    box-shadow 300ms ease;
+  font-family: var(--font-sans);
+
+  &:hover {
+    background: rgba(var(--color-primary-rgb), 0.08);
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.theme-toggle {
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+
+  svg {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+}
+
+.nav-list {
+  display: flex;
+  gap: clamp(1rem, 2.5vw, 2rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-item {
+  margin: 0;
+}
+
+.nav-link {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 500ms ease;
+  position: relative;
+  font-size: 0.95rem;
+  font-family: var(--font-sans);
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--color-primary);
+    transition: width 500ms ease;
+  }
+
+  &:hover,
+  &.active {
+    color: var(--color-primary);
+
+    &::after {
+      width: 100%;
+    }
+  }
+}
+
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+
+  .menu-bar {
+    display: block;
+    width: 25px;
+    height: 2px;
+    background: var(--text-primary);
+    border-radius: 2px;
+    transition:
+      transform 300ms ease,
+      opacity 200ms ease;
+  }
+
+  // Hamburguesa -> X: las barras superior e inferior se desplazan al centro
+  // (2px de alto + 5px de gap = 7px) y giran; la central se desvanece.
+  &[aria-expanded='true'] {
+    .menu-bar:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .menu-bar:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-bar:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-container {
+    grid-template-columns: 1fr auto;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .language-toggle {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+  }
+
+  .nav-list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: var(--bg-secondary);
+    padding: 1rem;
+    gap: 0;
+    transform: translateY(-100%);
+    opacity: 0;
+    visibility: hidden;
+    // Al cerrar, `visibility` espera a que termine la animación; al abrir cambia al instante
+    // (así los enlaces son enfocables en cuanto se abre el menú).
+    transition:
+      transform 500ms ease,
+      opacity 500ms ease,
+      visibility 0s linear 500ms;
+    border-top: 1px solid var(--border-color);
+    box-shadow: var(--shadow-md);
+
+    &.open {
+      transform: translateY(0);
+      opacity: 1;
+      visibility: visible;
+      transition-delay: 0s;
+    }
+  }
+
+  .nav-item {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border-color);
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-toggle .menu-bar,
+  .nav-list {
+    transition: none;
+  }
+}
